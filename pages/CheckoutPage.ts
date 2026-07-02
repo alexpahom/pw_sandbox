@@ -36,7 +36,7 @@ export class CheckoutPage extends BasePage {
         if (await this.alreadyLoggedInMessage.isVisible()) {
             await this.proceed2Button.click();
         } else {
-            // Implement login flow
+            throw new Error('Checkout sign-in step requires logged-in user');
         }
         await expect(this.proceed3Button).toBeVisible();
     }

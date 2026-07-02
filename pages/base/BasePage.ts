@@ -12,14 +12,15 @@ export abstract class BasePage {
     }
     
    async goto(): Promise<this> {
-    await this.page.goto(this.path);
-    await this.assertReady();
-    return this;
+      await this.page.goto(this.path);
+      await this.assertReady();
+      return this;
    }
 
    async assertReady(): Promise<this> {
-    await this.syncElements();
-    return this;
+      await expect(this.page).toHaveURL(this.urlPattern);
+      await this.syncElements();
+      return this;
    }
 
    private escapedPath(): string {

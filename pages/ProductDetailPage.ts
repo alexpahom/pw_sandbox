@@ -16,7 +16,7 @@ export class ProductDetailPage extends BasePage {
 
 
     protected async syncElements(): Promise<void> {
-        await expect(this.page).toHaveURL(this.urlPattern);
+        await expect(this.addToCartButton).toBeVisible();
     }
 
     async addToCart(): Promise<void> {
