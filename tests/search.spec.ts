@@ -1,10 +1,8 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
 test('user can search for products', async ({ page }) => {
-    await page.goto('/');
-    await page.getByLabel('Search').fill('Pliers');
-    await page.getByRole('button', { name: 'Search'}).click();
-
-    const products = page.getByTestId('product-name');
-    await expect(products.first()).toBeVisible();  
+    const homePage = await new HomePage(page).goto();
+    await homePage.search('Pliers');
+    await homePage.assertSearchResults('Pliers'); 
 })

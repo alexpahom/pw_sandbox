@@ -1,20 +1,21 @@
 import { test as setup, expect } from '@playwright/test';
 import path from 'path';
+import { LoginPage } from '../pages/LoginPage';
+import { requireEnv } from './helpers/env';
+import { SignUpPage } from '../pages/SignUpPage';
 
 const customerAuthFile = path.join(__dirname, '../playwright/.auth/customer.json');
 
 setup('authenticate as customer', async ({ page}) => {
-    const email = process.env.CUSTOMER_EMAIL;
-    const password = process.env.CUSTOMER_PASSWORD;
-  
-    if (!email || !password) {
-        throw new Error('CUSTOMER_EMAIL / CUSTOMER_PASSWORD not set in .env');
+    const loginPage = await new LoginPage(page).goto();
+
+    await loginPage.login(requireEnv('CUSTOMER_EMAIL'), requireEnv('CUSTOMER_PASSWORD'));
+
+    if (await loginPage.isErrorMessageVisible()) {
+        const signUpPage = await new SignUpPage(page).goto();
+        const { email, password } = await signUpPage.registerUser();
+        await loginPage.login(email, password);
     }
-    
-    await page.goto('/auth/login');
-    await page.getByLabel('Email').fill(email);
-    await page.getByLabel('Password *', { exact: true }).fill(password);
-    await page.getByRole('button', { name: 'Login' }).click();
     await expect(page).toHaveURL(/.*account/);
     await expect(page.getByTestId('nav-menu')).toBeVisible();
 
