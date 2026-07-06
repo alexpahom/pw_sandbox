@@ -1,19 +1,16 @@
-import { test, expect } from '@playwright/test';
+import { test } from '../fixtures/tests';
 import { requireEnv } from './helpers/env';
-import { LoginPage } from '../pages/LoginPage';
-import { SignUpPage } from '../pages/SignUpPage';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 
-test('customer can log in with valid credentials', async ({ page }) => {
-    const loginPage = await new LoginPage(page).goto();
+test('customer can log in with valid credentials', async ({ loginPage, signUpPage, accountPage }) => {
 
+    await loginPage.goto();
     await loginPage.login(requireEnv('CUSTOMER_EMAIL'), requireEnv('CUSTOMER_PASSWORD'));
     if (await loginPage.isErrorMessageVisible()) {
-        const signUpPage = await new SignUpPage(page).goto();
+        await signUpPage.goto();
         const { email, password } = await signUpPage.registerUser();
         await loginPage.login(email, password);
     }
-    await expect(page).toHaveURL(/.*account/);
-    await expect(page.getByTestId('nav-menu')).toBeVisible();
+    await accountPage.assertReady();
 })

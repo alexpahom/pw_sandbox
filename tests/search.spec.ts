@@ -1,8 +1,7 @@
-import { test, expect } from '@playwright/test';
-import { HomePage } from '../pages/HomePage';
+import { test } from '../fixtures/tests';
 
-test('user can search for products', async ({ page }) => {
-    const homePage = await new HomePage(page).goto();
+test('user can search for products', async ({ homePage }) => {
+    await homePage.goto();
     await homePage.search('Pliers');
     await homePage.assertSearchResults('Pliers'); 
 })
