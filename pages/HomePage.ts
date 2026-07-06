@@ -31,10 +31,11 @@ export class HomePage extends BasePage {
         await responsePromise;
     }
 
-    async assertSearchResults(query: string): Promise<void> {
-        const productNames = await this.productName.allTextContents();
+    async assertSearchResults(expectedSearchResults: string[]): Promise<void> {
+        const productNames = (await this.productName.allTextContents())
+                .map(name => name.trim()).sort();
         expect(productNames.length).toBeGreaterThan(0);
-        productNames.forEach(name => expect(name).toContain(query));
+        expect(productNames).toEqual(expectedSearchResults.sort());
     }
 
     async clickProductByIndex(index: number): Promise<void> {

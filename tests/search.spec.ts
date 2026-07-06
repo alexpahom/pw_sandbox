@@ -1,7 +1,11 @@
-import { test } from '../fixtures/tests';
+import { ProductsApi } from '../api/ProductsApi';
+import { test, expect } from '../fixtures/tests';
 
-test('user can search for products', async ({ homePage }) => {
+test('user can search for products', async ({ homePage, page }) => {
+    const query = 'Pliers';
     await homePage.goto();
-    await homePage.search('Pliers');
-    await homePage.assertSearchResults('Pliers'); 
+    const searchResult = await new ProductsApi(page.request).searchProductNames(query);
+    
+    await homePage.search(query);
+    await homePage.assertSearchResults(searchResult); 
 })
