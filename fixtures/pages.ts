@@ -6,6 +6,12 @@ import { ProductDetailPage } from '../pages/ProductDetailPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
 import { AccountPage } from '../pages/AccountPage';
 
+const CONSOLE_ERROR_ALLOW_LIST = [
+    /users\/me.*401/,
+    /postcode-lookup.*422/,
+    /message.*Unauthorized/i,
+];
+
 type Pages = {
     homePage: HomePage;
     loginPage: LoginPage;
@@ -16,6 +22,18 @@ type Pages = {
 }
 
 const test = base.extend<Pages>({
+    // page: async ({ page }, use) => {
+    //     const errors: string[] = [];
+
+    //     page.on('console', msg => {
+    //         if (msg.type() !== 'error') return;
+    //         const text = msg.text();
+    //         if (CONSOLE_ERROR_ALLOW_LIST.some(pattern => pattern.test(text))) return;
+    //         errors.push(text);
+    //     });
+    //     await use(page);
+    //     expect(errors, `Browser console errors: ${errors.join('\n')}`).toEqual([]);
+    // },
     homePage: async ({ page }, use) => {
         await use(new HomePage(page));
     },
